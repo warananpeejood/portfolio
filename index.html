@@ -29,8 +29,6 @@
   }
   ::selection{ background:var(--brass); color:var(--ink); }
 
-  /* ---------- CONFIG-DRIVEN CONTENT gets injected below via JS ---------- */
-
   .eyebrow{
     font-family:'IBM Plex Mono', monospace;
     letter-spacing:.18em;
@@ -49,43 +47,22 @@
     position:relative;
     border-bottom:1px solid var(--line);
   }
-  .flapboard{
-    display:flex;
-    gap:6px;
-    flex-wrap:wrap;
-    margin-bottom:28px;
-  }
+  .flapboard{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:28px; }
   .flap-cell{
-    position:relative;
-    width:34px;
-    height:46px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:4px;
-    overflow:hidden;
-    perspective:120px;
+    position:relative; width:34px; height:46px;
+    background:var(--panel); border:1px solid var(--line); border-radius:4px;
+    overflow:hidden; perspective:120px;
   }
   .flap-cell::after{
-    content:'';
-    position:absolute;
-    top:50%; left:0; right:0;
-    height:1px;
-    background:rgba(0,0,0,0.45);
-    z-index:3;
+    content:''; position:absolute; top:50%; left:0; right:0; height:1px;
+    background:rgba(0,0,0,0.45); z-index:3;
   }
   .flap-char{
-    position:absolute; inset:0;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'IBM Plex Mono', monospace;
-    font-weight:500;
-    font-size:20px;
-    color:var(--brass);
-    backface-visibility:hidden;
-    transform-origin:center center;
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:20px; color:var(--brass);
+    backface-visibility:hidden; transform-origin:center center;
   }
-  .flap-cell.flip .flap-char{
-    animation:flipDown .35s ease-in-out;
-  }
+  .flap-cell.flip .flap-char{ animation:flipDown .35s ease-in-out; }
   @keyframes flipDown{
     0%{ transform:rotateX(0deg); }
     50%{ transform:rotateX(-90deg); }
@@ -98,88 +75,42 @@
   }
 
   h1.title{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:clamp(38px, 8vw, 78px);
-    line-height:1.02;
-    margin:0 0 10px;
-    letter-spacing:-0.01em;
+    font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:clamp(38px, 8vw, 78px); line-height:1.02; margin:0 0 10px; letter-spacing:-0.01em;
   }
   h1.title span{ color:var(--teal); }
-  .role{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:clamp(13px,2.4vw,16px);
-    color:var(--muted);
-    margin:0 0 26px;
-  }
-  .bio{
-    max-width:56ch;
-    font-size:16px;
-    line-height:1.65;
-    color:var(--text);
-    opacity:.92;
-  }
-  .scrollcue{
-    margin-top:48px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--muted);
-    letter-spacing:.14em;
-    text-transform:uppercase;
-  }
+  .role{ font-family:'IBM Plex Mono', monospace; font-size:clamp(13px,2.4vw,16px); color:var(--muted); margin:0 0 26px; }
+  .bio{ max-width:56ch; font-size:16px; line-height:1.65; color:var(--text); opacity:.92; }
+  .scrollcue{ margin-top:48px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; }
 
-  /* ===== SECTION SHELL ===== */
   section{ padding:9vh 6vw; border-bottom:1px solid var(--line); }
   .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:40px; }
   .section-head .num{ font-family:'IBM Plex Mono',monospace; color:var(--brass); font-size:13px; }
   .section-head h2{ font-family:'Space Grotesk', sans-serif; font-size:clamp(24px,4vw,34px); margin:0; }
 
-  /* ===== ABOUT ===== */
   .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:48px; }
   @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
   .about-text p{ font-size:16px; line-height:1.75; color:var(--text); opacity:.92; }
   .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
   .chip{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    padding:6px 10px;
-    border:1px solid var(--line);
-    border-radius:20px;
-    color:var(--teal);
-    background:var(--panel);
+    font-family:'IBM Plex Mono', monospace; font-size:12px; padding:6px 10px;
+    border:1px solid var(--line); border-radius:20px; color:var(--teal); background:var(--panel);
   }
-  .portfolio-board{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:20px;
-  }
+  .portfolio-board{ background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:20px; }
   .portfolio-board .cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-bottom:14px; }
   .board-row{ display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line); font-size:14px; }
   .board-row:first-of-type{ border-top:none; }
   .board-row .code{ font-family:'IBM Plex Mono',monospace; color:var(--brass); }
 
-  /* ===== PROJECTS ===== */
   .projects-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
   .card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:24px;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    transition:transform .2s ease, border-color .2s ease;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:24px;
+    display:flex; flex-direction:column; gap:14px; transition:transform .2s ease, border-color .2s ease;
   }
   .card:hover{ transform:translateY(-3px); border-color:var(--teal); }
   .card .status{
-    align-self:flex-start;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10px;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    padding:4px 8px;
-    border-radius:4px;
+    align-self:flex-start; font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing:.12em; text-transform:uppercase; padding:4px 8px; border-radius:4px;
   }
   .status.live{ color:#0F1720; background:var(--teal); }
   .status.build{ color:var(--ink); background:var(--brass); }
@@ -191,34 +122,37 @@
   .card .tags span::after{ content:' ·'; }
   .card .tags span:last-child::after{ content:''; }
   .card a.link{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--teal);
-    text-decoration:none;
-    border-bottom:1px solid var(--teal);
-    width:fit-content;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal);
+    text-decoration:none; border-bottom:1px solid var(--teal); width:fit-content;
   }
 
   /* ===== CERTIFICATES ===== */
   .cert-row{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
   .cert{
-    border:1px solid var(--line);
-    background:var(--panel);
-    border-radius:8px;
-    padding:18px;
+    border:1px solid var(--line); background:var(--panel); border-radius:8px;
+    overflow:hidden; display:flex; flex-direction:column;
   }
+  .cert img{
+    width:100%; height:150px; object-fit:cover; display:block;
+    border-bottom:1px solid var(--line); background:var(--panel-light);
+    cursor:pointer;
+  }
+  .cert .cert-body{ padding:16px 18px; }
   .cert .cert-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--brass); text-transform:uppercase; letter-spacing:.1em; }
   .cert h4{ margin:8px 0 4px; font-size:15px; font-family:'Space Grotesk',sans-serif; }
   .cert p{ margin:0; font-size:13px; color:var(--muted); }
   .cert-empty{
-    border:1px dashed var(--line);
-    border-radius:8px;
-    padding:24px;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12px;
-    color:var(--muted);
-    text-align:center;
+    border:1px dashed var(--line); border-radius:8px; padding:24px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:center;
   }
+  /* lightbox for tapping a certificate image full-size */
+  .lightbox{
+    position:fixed; inset:0; background:rgba(15,23,32,0.92);
+    display:none; align-items:center; justify-content:center; z-index:50; padding:5vw;
+    cursor:zoom-out;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:100%; border-radius:6px; }
 
   /* ===== CONTACT / FOOTER ===== */
   footer{ padding:9vh 6vw 6vh; display:flex; flex-wrap:wrap; gap:48px; justify-content:space-between; }
@@ -226,6 +160,14 @@
   .contact-links{ display:flex; flex-direction:column; gap:10px; }
   .contact-links a{ color:var(--text); text-decoration:none; font-size:15px; border-bottom:1px solid var(--line); padding-bottom:8px; width:fit-content; }
   .contact-links a:hover{ color:var(--teal); border-color:var(--teal); }
+  .contact-row{ display:flex; align-items:center; gap:12px; }
+  .copy-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted);
+    background:var(--panel); border:1px solid var(--line); border-radius:20px;
+    padding:4px 10px; cursor:pointer; transition:color .15s ease, border-color .15s ease;
+  }
+  .copy-btn:hover{ color:var(--teal); border-color:var(--teal); }
+  .copy-btn.copied{ color:var(--teal); border-color:var(--teal); }
   .qr-wrap{ text-align:center; }
   #qrcode{ background:#fff; padding:10px; border-radius:8px; display:inline-block; }
   .qr-cap{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin-top:10px; max-width:220px; }
@@ -279,16 +221,18 @@
 </footer>
 <div class="end-mark">— END OF REPORT —</div>
 
+<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+
 <script>
 /* =========================================================
    CONFIG — แก้ตรงนี้ที่เดียว ไม่ต้องแตะ HTML/CSS ด้านบน
    ========================================================= */
 const CONFIG = {
-  siteUrl: "https://warananpeejood.github.io/portfolio/", // <-- ใส่ลิงก์จริงหลัง deploy ขึ้น GitHub Pages
+  siteUrl: "https://warananpeejood.github.io/portfolio/",
 
   eyebrow: "Hotel E-Commerce & Revenue Management",
-  name: "Waranan Piboonjirakangwan",              // <-- ใส่ชื่อจริง
-  nameHighlight: "PORTFOLIO",      // ส่วนที่จะเน้นสีเขียว
+  name: "Waranan Piboonjirakangwan",
+  nameHighlight: "PORTFOLIO",
   role: "Data Automation · Streamlit · Power BI · Google Apps Script",
   bio: "ดูแล revenue & e-commerce ให้พอร์ตโรงแรมหลายทรัพย์สิน พร้อมสร้างเครื่องมือของตัวเองตั้งแต่ data pipeline, dashboard ไปจนถึงระบบจัดตารางเวร — เริ่มจากศูนย์ ไม่มีพื้นฐานสายโค้ดมาก่อน",
 
@@ -313,7 +257,7 @@ const CONFIG = {
       title: "OTB Revenue Analytics Dashboard",
       desc: "Streamlit dashboard วิเคราะห์ On-The-Books และ pickup แบบ multi-hotel ครบ 7 แท็บ ดึงข้อมูลจาก Google Drive อัตโนมัติ ดีพลอยจริงบน Streamlit Cloud พร้อมระบบ auth แยกสิทธิ์ผู้ใช้",
       tags: ["Streamlit","Python","Google Drive API","Service Account"],
-      linkText: "ดู demo", linkUrl: "https://otb-dashboard-demo-kyhmwamuwohuttbn6kq3sv.streamlit.app/"   // <-- ใส่ลิงก์ Streamlit demo จริง
+      linkText: "ดู demo", linkUrl: "https://otb-dashboard-demo-kyhmwamuwohuttbn6kq3sv.streamlit.app/"
     },
     {
       status: "BUILD", statusClass:"build",
@@ -345,13 +289,19 @@ const CONFIG = {
     },
   ],
 
-  // เพิ่ม/ลบใบรับรองได้ที่นี่ — ถ้าลบทั้ง array ออก จะโชว์ช่องว่างให้เติมทีหลัง
+  // เพิ่มใบรับรองที่นี่ — ใส่ image เป็นลิงก์รูปจาก Google Drive (ดูวิธีทำลิงก์ด้านล่างของคำตอบ)
+  // ถ้าไม่มีรูป ให้ลบบรรทัด image ออกได้ การ์ดจะโชว์แค่ข้อความ
   certificates: [
-    // { title:"ชื่อ certificate", issuer:"หน่วยงานที่ออก", year:"2025" },
+    // {
+    //   title: "ชื่อ certificate",
+    //   issuer: "หน่วยงานที่ออก",
+    //   year: "2025",
+    //   image: "https://drive.google.com/thumbnail?id=1cI82V45BIIEDIV9-dchnCBHuwmoVTxeo=w1000"
+    // },
   ],
 
   contactLinks: [
-    { label: "Email", url: "mailto:warananpeejood@gmail.com" },
+    { label: "Email", url: "https://mail.google.com/mail/?view=cm&fs=1&to=warananpeejood@gmail.com", copyValue: "warananpeejood@gmail.com" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/waranan-piboonjirakangwan-688746151/" },
     { label: "GitHub", url: "#" },
   ],
@@ -384,18 +334,45 @@ document.getElementById('cfg-projects').innerHTML = CONFIG.projects.map(p=>`
 
 const certHost = document.getElementById('cfg-certs');
 if(CONFIG.certificates.length === 0){
-  certHost.innerHTML = `<div class="cert-empty">ยังไม่มีใบรับรองในนี้ — เพิ่มได้ที่ CONFIG.certificates ด้านบน (title / issuer / year)</div>`;
+  certHost.innerHTML = `<div class="cert-empty">ยังไม่มีใบรับรองในนี้ — เพิ่มได้ที่ CONFIG.certificates ด้านบน (title / issuer / year / image)</div>`;
 }else{
   certHost.innerHTML = CONFIG.certificates.map(c=>`
     <div class="cert">
-      <div class="cert-eyebrow">Certificate</div>
-      <h4>${c.title}</h4>
-      <p>${c.issuer} · ${c.year}</p>
+      ${c.image ? `<img src="${c.image}" alt="${c.title}" loading="lazy" onclick="openLightbox('${c.image}')">` : ''}
+      <div class="cert-body">
+        <div class="cert-eyebrow">Certificate</div>
+        <h4>${c.title}</h4>
+        <p>${c.issuer} · ${c.year}</p>
+      </div>
     </div>
   `).join('');
 }
 
-document.getElementById('cfg-contact').innerHTML = CONFIG.contactLinks.map(c=>`<a href="${c.url}">${c.label}</a>`).join('');
+document.getElementById('cfg-contact').innerHTML = CONFIG.contactLinks.map((c)=>{
+  const link = `<a href="${c.url}" target="_blank" rel="noopener">${c.label}</a>`;
+  if(!c.copyValue) return `<div class="contact-row">${link}</div>`;
+  return `<div class="contact-row">${link}<button class="copy-btn" data-copy="${c.copyValue}">copy</button></div>`;
+}).join('');
+
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    navigator.clipboard.writeText(btn.dataset.copy).then(()=>{
+      const original = btn.textContent;
+      btn.textContent = 'copied ✓';
+      btn.classList.add('copied');
+      setTimeout(()=>{ btn.textContent = original; btn.classList.remove('copied'); }, 1600);
+    });
+  });
+});
+
+// Lightbox for certificate images
+function openLightbox(src){
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('lightbox').addEventListener('click', ()=>{
+  document.getElementById('lightbox').classList.remove('open');
+});
 
 // QR code pointing at siteUrl
 new QRCode(document.getElementById("qrcode"), {
