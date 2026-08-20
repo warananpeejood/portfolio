@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -145,7 +145,6 @@
     border:1px dashed var(--line); border-radius:8px; padding:24px;
     font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:center;
   }
-  /* lightbox for tapping a certificate image full-size */
   .lightbox{
     position:fixed; inset:0; background:rgba(15,23,32,0.92);
     display:none; align-items:center; justify-content:center; z-index:50; padding:5vw;
@@ -182,7 +181,7 @@
   <h1 class="title" id="cfg-title"></h1>
   <p class="role" id="cfg-role"></p>
   <p class="bio" id="cfg-bio"></p>
-  <p class="scrollcue">scroll ↓ ดูผลงาน</p>
+  <p class="scrollcue">scroll ↓ view work</p>
 </section>
 
 <section id="about">
@@ -216,7 +215,7 @@
   </div>
   <div class="qr-wrap">
     <div id="qrcode"></div>
-    <p class="qr-cap">แก้ SITE_URL ใน config ด้านล่างของไฟล์ ให้เป็นลิงก์จริงหลัง deploy แล้ว QR นี้จะชี้ไปหน้านี้เลย</p>
+    <p class="qr-cap">Update siteUrl in the config below after deploying — this QR will point to that link.</p>
   </div>
 </footer>
 <div class="end-mark">— END OF REPORT —</div>
@@ -225,7 +224,7 @@
 
 <script>
 /* =========================================================
-   CONFIG — แก้ตรงนี้ที่เดียว ไม่ต้องแตะ HTML/CSS ด้านบน
+   CONFIG — edit everything here, no need to touch HTML/CSS above
    ========================================================= */
 const CONFIG = {
   siteUrl: "https://warananpeejood.github.io/portfolio/",
@@ -234,70 +233,71 @@ const CONFIG = {
   name: "Waranan Piboonjirakangwan",
   nameHighlight: "PORTFOLIO",
   role: "Data Automation · Streamlit · Power BI · Google Apps Script",
-  bio: "ดูแล revenue & e-commerce ให้พอร์ตโรงแรมหลายทรัพย์สิน พร้อมสร้างเครื่องมือของตัวเองตั้งแต่ data pipeline, dashboard ไปจนถึงระบบจัดตารางเวร — เริ่มจากศูนย์ ไม่มีพื้นฐานสายโค้ดมาก่อน",
+  bio: "Manage revenue and e-commerce for a multi-property hotel portfolio, while building my own tools along the way — from data pipelines and dashboards to a team scheduling system. Started from zero, no coding background beforehand.",
 
-  flapWords: ["ALTERA","AMBER85","ARBOUR","ASTER","TG","AMBRPTY","ARDEN"],
+  // Demo hotel names shown on the flap board — kept generic since this site is public
+  flapWords: ["HOTEL 01","HOTEL 02","HOTEL 03","HOTEL 04","HOTEL 05","HOTEL 06","HOTEL 07"],
 
-  aboutP1: "ทำงานสาย hotel e-commerce และ revenue management ดูแลพอร์ตโรงแรมหลายทรัพย์สินพร้อมกัน งานหลักคือการดึงข้อมูลจาก channel manager มาวิเคราะห์ OTB / pickup แล้วทำให้ทีมตัดสินใจได้เร็วขึ้น สิ่งที่เพิ่มเข้ามาเองคือฝั่ง automation — เขียน script ดึงข้อมูลอัตโนมัติ และสร้าง dashboard ให้ทุกคนเข้าถึงได้เอง แทนที่จะรอไฟล์ Excel ทุกเช้า",
+  aboutP1: "Work in hotel e-commerce and revenue management, overseeing several hotel properties at once. The core job is pulling data from the channel manager to analyze On-The-Books and pickup, helping the team make faster decisions. What I added on my own is the automation side — writing scripts that pull data automatically and building dashboards everyone can access themselves, instead of waiting on an Excel file every morning.",
   stack: ["Python","Selenium","Streamlit","Power BI","Google Apps Script","Google Sheets","SiteMinder","Excel / Power Query"],
 
+  // Same demo naming as the flap board above, for consistency
   propertyBoard: [
-    {code:"ALT", name:"Altera"},
-    {code:"AMB", name:"Amber85"},
-    {code:"ARB", name:"Arbour"},
-    {code:"AST", name:"Aster"},
-    {code:"TG",  name:"TG"},
-    {code:"APT", name:"AmberPTY"},
-    {code:"ARD", name:"Arden"},
+    {code:"H01", name:"Demo Hotel 01"},
+    {code:"H02", name:"Demo Hotel 02"},
+    {code:"H03", name:"Demo Hotel 03"},
+    {code:"H04", name:"Demo Hotel 04"},
+    {code:"H05", name:"Demo Hotel 05"},
+    {code:"H06", name:"Demo Hotel 06"},
+    {code:"H07", name:"Demo Hotel 07"},
   ],
 
   projects: [
     {
       status: "LIVE", statusClass:"live",
       title: "OTB Revenue Analytics Dashboard",
-      desc: "Streamlit dashboard วิเคราะห์ On-The-Books และ pickup แบบ multi-hotel ครบ 7 แท็บ ดึงข้อมูลจาก Google Drive อัตโนมัติ ดีพลอยจริงบน Streamlit Cloud พร้อมระบบ auth แยกสิทธิ์ผู้ใช้",
+      desc: "Streamlit dashboard analyzing On-The-Books and pickup across the multi-hotel portfolio — now 14 tabs covering pace & pickup, segment performance, channel cost, remaining rooms, historical trend, production mix, a gamified race-day view, alerts, and RevPAR. Auto-fetches from Google Drive via a service account and is deployed live on Streamlit Cloud with role-based access.",
       tags: ["Streamlit","Python","Google Drive API","Service Account"],
-      linkText: "ดู demo", linkUrl: "https://otb-dashboard-demo-kyhmwamuwohuttbn6kq3sv.streamlit.app/"
+      linkText: "View demo", linkUrl: "https://otb-dashboard-demo-kyhmwamuwohuttbn6kq3sv.streamlit.app/"
     },
     {
       status: "BUILD", statusClass:"build",
       title: "SiteMinder Automation Pipeline",
-      desc: "ชุด script Selenium ดึงข้อมูล reservation และ channel mix จาก SiteMinder อัตโนมัติ รองรับหน้าเว็บที่ render ด้วย JS, ระบบ login OTP, และคำนวณ pickup แยกตาม stay-date เทียบ creation-date",
+      desc: "A set of Selenium scripts that automatically pull reservation and channel-mix data from SiteMinder. Handles a JS-rendered UI, OTP login flow, and computes pickup by stay-date versus creation-date.",
       tags: ["Python","Selenium","CDP","Chrome DevTools Protocol"],
-      linkText: "ดูรายละเอียด", linkUrl: "https://warananpeejood.github.io/siteminder-pipeline-demo/"
+      linkText: "View demo", linkUrl: "https://warananpeejood.github.io/siteminder-pipeline-demo/"
     },
     {
       status: "DONE", statusClass:"done",
       title: "MOD Duty Roster App",
-      desc: "เว็บแอปจัดตารางเวร Manager-on-Duty สำหรับทีม 5 คน แจ้งเตือนผ่าน LINE Messaging API พนักงานลาเองได้ รองรับวันหยุดนักขัตฤกษ์ พร้อมแดชบอร์ดสรุปรายปี",
+      desc: "A web app for scheduling Manager-on-Duty shifts across a 5-person team. Sends notifications via the LINE Messaging API, lets staff self-serve leave requests, handles public holidays, and includes a yearly summary dashboard.",
       tags: ["Google Apps Script","Google Sheets","LINE Messaging API"],
-      linkText: "ดูรายละเอียด", linkUrl: "https://warananpeejood.github.io/mod-roster-demo/"
+      linkText: "View demo", linkUrl: "https://warananpeejood.github.io/mod-roster-demo/"
     },
     {
       status: "DONE", statusClass:"done",
       title: "Gmail Report Archiver",
-      desc: "ระบบอัตโนมัติเก็บไฟล์แนบรายงาน OOI และ YTD จาก Gmail เข้า Google Drive ตั้งชื่อไฟล์เองตามรูปแบบที่กำหนด กรองด้วย label และเช็คไฟล์ซ้ำก่อนบันทึก",
+      desc: "Automatically archives OOI and YTD report attachments from Gmail into Google Drive, with consistent auto-naming, label-based filtering, and duplicate checks before saving.",
       tags: ["Google Apps Script","Gmail API","Drive API"],
-      linkText: "ดูรายละเอียด", linkUrl: "https://warananpeejood.github.io/gmail-archiver-demo/"
+      linkText: "View demo", linkUrl: "https://warananpeejood.github.io/gmail-archiver-demo/"
     },
     {
       status: "DONE", statusClass:"done",
       title: "Hotel Pickup Analysis Dashboard",
-      desc: "Dashboard เชิงโต้ตอบทำจาก HTML/JavaScript ดึงข้อมูลจากไฟล์ Excel แสดง KPI, channel mix, room nights รายเดือน และ heatmap ตาม stay-date ครบทั้ง 7 ทรัพย์สิน",
+      desc: "An interactive HTML/JavaScript dashboard built from exported Excel data, showing KPIs, channel mix, monthly room nights, and a stay-date heatmap across the full portfolio.",
       tags: ["HTML/JS","Chart.js","Excel"],
-      linkText: "ดูรายละเอียด", linkUrl: "https://warananpeejood.github.io/pickup-dashboard-demo/"
+      linkText: "View demo", linkUrl: "https://warananpeejood.github.io/pickup-dashboard-demo/"
     },
   ],
 
-   // เพิ่มใบรับรองที่นี่ — ใส่ image เป็นลิงก์รูปจาก Google Drive (ดูวิธีทำลิงก์ด้านล่างของคำตอบ)
-   // ถ้าไม่มีรูป ให้ลบบรรทัด image ออกได้ การ์ดจะโชว์แค่ข้อความ
+  // Add certificates here — image is a direct Google Drive link (see instructions from earlier in the chat)
   certificates: [
-     {
-       title: "Certificate of Completion",
-       issuer: "Duetto",
-       year: "2026",
-       image: "https://drive.google.com/thumbnail?id=1cI82V45BIIEDIV9-dchnCBHuwmoVTxeo&sz=w1000"
-     },
+    {
+      title: "Certificate of Completion",
+      issuer: "Duetto",
+      year: "2026",
+      image: "https://drive.google.com/thumbnail?id=1cI82V45BIIEDIV9-dchnCBHuwmoVTxeo&sz=w1000"
+    },
   ],
 
   contactLinks: [
@@ -308,7 +308,7 @@ const CONFIG = {
 };
 
 /* =========================================================
-   RENDER — ไม่ต้องแก้ส่วนนี้
+   RENDER — no need to edit below this line
    ========================================================= */
 document.getElementById('cfg-eyebrow').textContent = CONFIG.eyebrow;
 document.getElementById('cfg-title').innerHTML = `${CONFIG.name}<br><span>${CONFIG.nameHighlight}</span>`;
@@ -334,7 +334,7 @@ document.getElementById('cfg-projects').innerHTML = CONFIG.projects.map(p=>`
 
 const certHost = document.getElementById('cfg-certs');
 if(CONFIG.certificates.length === 0){
-  certHost.innerHTML = `<div class="cert-empty">ยังไม่มีใบรับรองในนี้ — เพิ่มได้ที่ CONFIG.certificates ด้านบน (title / issuer / year / image)</div>`;
+  certHost.innerHTML = `<div class="cert-empty">No certificates yet — add one in CONFIG.certificates above (title / issuer / year / image)</div>`;
 }else{
   certHost.innerHTML = CONFIG.certificates.map(c=>`
     <div class="cert">
@@ -365,7 +365,6 @@ document.querySelectorAll('.copy-btn').forEach(btn=>{
   });
 });
 
-// Lightbox for certificate images
 function openLightbox(src){
   document.getElementById('lightbox-img').src = src;
   document.getElementById('lightbox').classList.add('open');
@@ -374,7 +373,6 @@ document.getElementById('lightbox').addEventListener('click', ()=>{
   document.getElementById('lightbox').classList.remove('open');
 });
 
-// QR code pointing at siteUrl
 new QRCode(document.getElementById("qrcode"), {
   text: CONFIG.siteUrl,
   width: 128,
