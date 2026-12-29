@@ -90,7 +90,7 @@
 
   .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:48px; }
   @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
-  .about-text p{ font-size:16px; line-height:1.75; color:var(--text); opacity:.92; }
+  .about-text p{ white-space:pre-line; font-size:16px; line-height:1.75; color:var(--text); opacity:.92; }
   .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
   .chip{
     font-family:'IBM Plex Mono', monospace; font-size:12px; padding:6px 10px;
@@ -192,7 +192,7 @@
       <div class="stack" id="cfg-stack"></div>
     </div>
     <div class="portfolio-board">
-      <div class="cap">Portfolio under management</div>
+      <div class="cap">Portfolio managed (2017–2026)</div>
       <div id="cfg-property-board"></div>
     </div>
   </div>
@@ -215,7 +215,7 @@
   </div>
   <div class="qr-wrap">
     <div id="qrcode"></div>
-    <p class="qr-cap">Update siteUrl in the config below after deploying — this QR will point to that link.</p>
+    <p class="qr-cap">Scan to view portfolio</p>
   </div>
 </footer>
 <div class="end-mark">— END OF REPORT —</div>
@@ -233,13 +233,13 @@ const CONFIG = {
   name: "Waranan Piboonjirakangwan",
   nameHighlight: "PORTFOLIO",
   role: "Data Automation · Streamlit · Power BI · Google Apps Script",
-  bio: "Manage revenue and e-commerce for a multi-property hotel portfolio, while building my own tools along the way — from data pipelines and dashboards to a team scheduling system. Started from zero, no coding background beforehand.",
+  bio: "Hotel revenue and distribution professional with 10 years in hotel e-commerce, OTA and pricing. I led revenue strategy for a 141-room hotel and built the data pipelines and dashboards used across a seven-hotel portfolio, starting with no coding background.",
 
   // Demo hotel names shown on the flap board — kept generic since this site is public
   flapWords: ["HOTEL 01","HOTEL 02","HOTEL 03","HOTEL 04","HOTEL 05","HOTEL 06","HOTEL 07"],
 
-  aboutP1: "Work in hotel e-commerce and revenue management, overseeing several hotel properties at once. The core job is pulling data from the channel manager to analyze On-The-Books and pickup, helping the team make faster decisions. What I added on my own is the automation side — writing scripts that pull data automatically and building dashboards everyone can access themselves, instead of waiting on an Excel file every morning.",
-  stack: ["Python","Selenium","Streamlit","Power BI","Google Apps Script","Google Sheets","SiteMinder","Excel / Power Query"],
+  aboutP1: "I spent nine years at a multi-property hotel group, moving up from Assistant E-Commerce Manager to Revenue Manager. My work covered pricing, forecasting, inventory and OTA distribution, using Duetto, SiteMinder and Lighthouse.\n\nAlongside the commercial role, I automated the reporting behind it. Scripts cut report downloads from 10–15 minutes to 1–2 minutes per hotel, and self-service dashboards gave the team pace, pickup and channel cost without waiting for a morning Excel file. The result: less time preparing data, more time making pricing decisions.",
+  stack: ["Duetto RMS","Python","Selenium","Streamlit","Power BI","Google Apps Script","Google Sheets","SiteMinder","Excel / Power Query"],
 
   // Same demo naming as the flap board above, for consistency
   propertyBoard: [
@@ -303,7 +303,7 @@ const CONFIG = {
   contactLinks: [
     { label: "Email", url: "https://mail.google.com/mail/?view=cm&fs=1&to=warananpeejood@gmail.com", copyValue: "warananpeejood@gmail.com" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/waranan-piboonjirakangwan-688746151/" },
-    { label: "GitHub", url: "#" },
+    { label: "GitHub", url: "https://github.com/warananpeejood" },
   ],
 };
 
